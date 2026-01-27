@@ -1,0 +1,25 @@
+services:
+  phone_db:
+    image: postgres:16
+    container_name: phone_db
+    environment:
+      POSTGRES_DB: phone_registry
+      POSTGRES_USER: phone_user
+      POSTGRES_PASSWORD: Olivakarinda1@
+    volumes:
+      - phone_db_data:/var/lib/postgresql/data
+    ports:
+      - "5432:5432"
+
+  phone_api:
+    build: .
+    container_name: phone_api
+    depends_on:
+      - phone_db
+    environment:
+      DATABASE_URL: postgresql+psycopg2://phone_user:Olivakarinda1%40@phone_db:5432/phone_registry
+    ports:
+      - "8000:80"
+
+volumes:
+  phone_db_data:
